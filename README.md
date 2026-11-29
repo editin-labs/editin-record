@@ -24,6 +24,7 @@
 <p align="center"><sub>Made from one sentence: <em>"Search Wikipedia for Formula One and jump to the drivers."</em> No person touched the mouse. Content from <a href="https://en.wikipedia.org/wiki/Formula_One">Wikipedia</a>, CC BY-SA 4.0.</sub></p>
 
 <p align="center">
+  <a href="https://editin.app/tools/ai-screen-recorder?utm_source=github&utm_medium=readme&utm_campaign=editin-record"><strong>Website</strong></a> ·
   <a href="#quick-start"><strong>Quick start</strong></a> ·
   <a href="#how-do-i-make-a-screen-recording-with-claude">Record with Claude</a> ·
   <a href="#how-does-the-auto-zoom-work">Auto zoom</a> ·
