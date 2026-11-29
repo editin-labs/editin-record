@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+recordings/
+*.auth.json
+auth.json
+.DS_Store
+scratch/

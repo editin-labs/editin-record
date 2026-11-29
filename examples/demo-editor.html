@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo editor</title>
+<style>
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: #f4f4f5; color: #18181b; display: grid; grid-template-columns: 240px 1fr; height: 100vh; }
+  aside { background: #fff; border-right: 1px solid #e4e4e7; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  button { font: inherit; padding: 10px 14px; border: 1px solid #e4e4e7; border-radius: 10px; background: #fff; cursor: pointer; text-align: left; }
+  button:hover { background: #f4f4f5; }
+  input { font: inherit; padding: 10px 12px; border: 1px solid #d4d4d8; border-radius: 10px; }
+  main { display: grid; place-items: center; }
+  #stage { position: relative; width: 960px; height: 540px; background: linear-gradient(135deg, #1e3a8a, #0f172a); border-radius: 14px; overflow: hidden; }
+  .layer { position: absolute; left: 380px; top: 230px; color: #fff; font-size: 44px; font-weight: 700; cursor: move; user-select: none; padding: 4px 8px; border: 2px dashed transparent; }
+  .layer.sel { border-color: #60a5fa; }
+</style>
+</head>
+<body>
+<aside>
+  <strong>Demo editor</strong>
+  <button id="add-text">Add text</button>
+  <label for="t">Text</label>
+  <input id="t" placeholder="Type your text" disabled>
+</aside>
+<main><div id="stage" aria-label="Video canvas"></div></main>
+<script>
+  const stage = document.getElementById('stage'), input = document.getElementById('t');
+  let cur = null;
+  document.getElementById('add-text').onclick = () => {
+    cur = document.createElement('div');
+    cur.className = 'layer sel'; cur.textContent = 'Your text';
+    stage.appendChild(cur); input.disabled = false; input.value = 'Your text';
+    let ox, oy, sx, sy;
+    cur.onpointerdown = (e) => { ox = e.clientX; oy = e.clientY; sx = cur.offsetLeft; sy = cur.offsetTop; cur.setPointerCapture(e.pointerId); };
+    cur.onpointermove = (e) => { if (ox === undefined) return; cur.style.left = sx + e.clientX - ox + 'px'; cur.style.top = sy + e.clientY - oy + 'px'; };
+    cur.onpointerup = () => { ox = undefined; };
+  };
+  input.oninput = () => { if (cur) cur.textContent = input.value; };
+</script>
+</body>
+</html>
