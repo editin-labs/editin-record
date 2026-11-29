@@ -18,12 +18,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="An AI screen recording made by editin-record: the cursor opens the Text panel in React Video Editor, picks a headline, types 'Lights out', makes the text bigger and drags it into place, while the camera zooms in on each click" width="72%">
-  &nbsp;
-  <img src="docs/assets/demo-9x16.gif" alt="The same screen recording as a vertical 9:16 video for TikTok, Instagram Reels and YouTube Shorts; the crop follows the cursor" width="24%">
+  <img src="docs/assets/demo.gif" alt="An AI screen recording made by editin-record: the cursor opens the Text panel in React Video Editor, picks a headline, types 'Lights out', makes the text bigger and drags it into place, while the camera zooms in on each click" width="100%">
 </p>
 
-<p align="center"><sub>Made from one sentence: <em>"Show how to add text to a video in React Video Editor, in 16:9 and 9:16."</em> No person touched the mouse.</sub></p>
+<p align="center"><sub>Made from one sentence: <em>"Show how to add text to a video in React Video Editor."</em> No person touched the mouse.</sub></p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
@@ -126,7 +124,16 @@ pnpm cli render recordings/how-to-add-text --zoom 1.3
 
 ## How do I make a vertical 9:16 screen recording for TikTok, Reels and Shorts?
 
-Add `--aspect 9:16`, or tell Claude "make a vertical version". editin-record records the page at desktop size, then it crops a 9:16 window that follows the cursor and zooms in on each action. The desktop layout stays the same. Use `1:1` for a square video.
+<img src="docs/assets/demo-9x16.gif" alt="A vertical 9:16 screen recording for TikTok, Instagram Reels and YouTube Shorts, made from the same recording as the 16:9 video; the crop follows the cursor" width="260" align="right">
+
+Add `--aspect 9:16`, or tell Claude "make a vertical version". editin-record does not record the demo again. It uses the same recording as the 16:9 video:
+
+- It crops a 9:16 window from the desktop frame.
+- The crop follows the cursor.
+- The camera zooms in on each action.
+- The desktop layout of the app stays the same.
+
+Use `1:1` for a square video.
 
 ```bash
 pnpm cli record script.json --aspect 16:9,9:16,1:1
