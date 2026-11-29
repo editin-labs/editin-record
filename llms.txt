@@ -27,7 +27,8 @@ Key facts:
 ## Docs
 
 - [README](https://github.com/editin-labs/editin-record/blob/main/README.md): what it is, quick start, MCP setup, auto zoom, 9:16, comparison, script format, options, FAQ
-- [Example script](https://github.com/editin-labs/editin-record/blob/main/examples/rve-add-text/script.json): how to add text to a video in React Video Editor
+- [Example script](https://github.com/editin-labs/editin-record/blob/main/examples/wikipedia-formula-one/script.json): search Wikipedia for Formula One and jump to the drivers
+- [Example script with a setup step](https://github.com/editin-labs/editin-record/blob/main/examples/rve-add-text/script.json): how to add text to a video in React Video Editor
 
 ## Quick start
 
