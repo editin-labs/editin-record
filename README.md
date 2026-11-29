@@ -18,10 +18,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="An AI screen recording made by editin-record: the cursor opens the Text panel in React Video Editor, picks a headline, types 'Lights out', makes the text bigger and drags it into place, while the camera zooms in on each click" width="100%">
+  <img src="docs/assets/demo.gif" alt="An AI screen recording made by editin-record: on wikipedia.org the cursor types Formula One into the search box, opens the article, scrolls the intro and jumps to the Drivers section, while the camera zooms in on each action" width="100%">
 </p>
 
-<p align="center"><sub>Made from one sentence: <em>"Show how to add text to a video in React Video Editor."</em> No person touched the mouse.</sub></p>
+<p align="center"><sub>Made from one sentence: <em>"Search Wikipedia for Formula One and jump to the drivers."</em> No person touched the mouse. Content from <a href="https://en.wikipedia.org/wiki/Formula_One">Wikipedia</a>, CC BY-SA 4.0.</sub></p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> ·
@@ -77,7 +77,7 @@ claude mcp add editin-record -- npx tsx "$(pwd)/src/cli.ts" mcp
 Start Claude Code and ask for a recording in plain words. To try it with no AI agent, record the example script:
 
 ```bash
-pnpm cli record examples/rve-add-text/script.json --aspect 16:9,9:16
+pnpm cli record examples/wikipedia-formula-one/script.json --aspect 16:9,9:16
 ```
 
 ## How do I make a screen recording with Claude?
@@ -124,7 +124,7 @@ pnpm cli render recordings/how-to-add-text --zoom 1.3
 
 ## How do I make a vertical 9:16 screen recording for TikTok, Reels and Shorts?
 
-<img src="docs/assets/demo-9x16.gif" alt="A vertical 9:16 screen recording for TikTok, Instagram Reels and YouTube Shorts, made from the same recording as the 16:9 video; the crop follows the cursor" width="260" align="right">
+<img src="docs/assets/demo-9x16.gif" alt="The Wikipedia recording as a vertical 9:16 video for TikTok, Instagram Reels and YouTube Shorts; the crop follows the cursor" width="260" align="right">
 
 Add `--aspect 9:16`, or tell Claude "make a vertical version". editin-record does not record the demo again. It uses the same recording as the 16:9 video:
 

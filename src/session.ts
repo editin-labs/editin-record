@@ -58,7 +58,17 @@ export class Session {
   }
 
   async snapshotText(): Promise<string> {
-    this.items = await snapshot(this.page);
+    // An action can start a page load (for example Enter in a search box). Wait for it and try again.
+    for (let i = 0; ; i++) {
+      try {
+        await this.page.waitForLoadState("domcontentloaded");
+        this.items = await snapshot(this.page);
+        break;
+      } catch (e) {
+        if (i >= 4 || !/context was destroyed|navigat/i.test(String(e))) throw e;
+        await this.page.waitForTimeout(400);
+      }
+    }
     return formatSnapshot(this.items, this.page.url(), await this.page.title());
   }
 
@@ -75,8 +85,9 @@ export class Session {
   // Do the step now. If it works, add it to the script and save the file.
   async run(step: Step): Promise<string> {
     await perform(this.actor, step);
-    await this.page.waitForLoadState("domcontentloaded").catch(() => {});
     await this.page.waitForTimeout(400);
+    await this.page.waitForLoadState("domcontentloaded").catch(() => {});
+    await this.page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
     this.script.steps.push(step);
     await this.save();
     return `Step ${this.script.steps.length} saved: ${describeStep(step)}`;

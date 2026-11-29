@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "title": "Search Wikipedia for Formula One and jump to the drivers",
+  "url": "https://www.wikipedia.org/",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "steps": [
+    {
+      "action": "type",
+      "text": "Formula One",
+      "target": {
+        "label": "Search Wikipedia",
+        "css": "#searchInput",
+        "point": {
+          "x": 772,
+          "y": 492
+        },
+        "describe": "textbox \"Search Wikipedia\""
+      },
+      "caption": "Search Wikipedia"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "press",
+      "key": "Enter",
+      "caption": "Open the article",
+      "pauseAfter": 1200
+    },
+    {
+      "action": "scroll",
+      "dy": 520,
+      "dx": 0,
+      "at": {
+        "x": 700,
+        "y": 500
+      },
+      "caption": "Read the intro",
+      "pauseAfter": 900
+    },
+    {
+      "action": "click",
+      "target": {
+        "role": "link",
+        "name": "Drivers",
+        "css": "#toc-Drivers > a",
+        "point": {
+          "x": 144,
+          "y": 298
+        },
+        "describe": "link \"Drivers\""
+      },
+      "caption": "Jump to Drivers",
+      "pauseAfter": 1600
+    }
+  ]
+}
