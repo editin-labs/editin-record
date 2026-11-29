@@ -3,6 +3,9 @@ import { parseArgs } from "node:util";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { chromium } from "playwright";
+import { existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { loadScript } from "./script.js";
 import { recordScript } from "./record.js";
 import { renderVideo } from "./render.js";
@@ -31,6 +34,15 @@ function aspects(v: string | undefined): Aspect[] {
   return list as Aspect[];
 }
 
+// The first run with npx has no browser. Install Chromium for Playwright once, then go on.
+function ensureBrowser(log: (m: string) => void) {
+  if (existsSync(chromium.executablePath())) return;
+  log("Install Chromium for the first run (about 150 MB, one time)");
+  const cli = join(dirname(createRequire(import.meta.url).resolve("playwright/package.json")), "cli.js");
+  const r = spawnSync(process.execPath, [cli, "install", "chromium", "chromium-headless-shell"], { stdio: ["ignore", process.stderr, process.stderr] });
+  if (r.status !== 0) throw new Error("Could not install Chromium. Run: npx playwright install chromium");
+}
+
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const { values, positionals } = parseArgs({
@@ -53,6 +65,8 @@ async function main() {
   }
   const log = (m: string) => process.stderr.write(`• ${m}\n`);
   const zoom = values.zoom ? Number(values.zoom) : undefined;
+
+  if (["mcp", "record", "login"].includes(cmd)) ensureBrowser(log);
 
   if (cmd === "mcp") {
     const { startMcp } = await import("./mcp.js");
