@@ -43,6 +43,8 @@ export async function recordScript(script: Script, opts: RecordOptions): Promise
     const context = await browser.newContext({
       viewport: { width, height },
       deviceScaleFactor: scale,
+      // Some sites (for example GOV.UK) have a Content Security Policy that blocks the style of the drawn cursor.
+      bypassCSP: true,
       storageState: script.auth ? resolve(baseDir, script.auth) : undefined,
     });
     await context.addInitScript(cursorInitScript());
