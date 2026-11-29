@@ -1,13 +1,53 @@
 {
   "name": "editin-record",
   "version": "0.1.0",
-  "description": "Tell Claude what to show. Get a clean, zoomed screen recording of a web app back.",
+  "description": "Open source AI screen recorder and MCP server: tell Claude what to show, get a clean 60 fps screen recording of your web app with auto zoom and a vertical 9:16 version. A free Screen Studio alternative for product demos, tutorials and ads.",
+  "keywords": [
+    "screen-recorder",
+    "screen-recording",
+    "ai-screen-recorder",
+    "auto-zoom",
+    "product-demo",
+    "demo-video",
+    "tutorial-video",
+    "mcp",
+    "mcp-server",
+    "claude",
+    "claude-code",
+    "ai-agent",
+    "playwright",
+    "browser-automation",
+    "ffmpeg",
+    "screen-studio-alternative",
+    "vertical-video",
+    "9:16",
+    "saas",
+    "video"
+  ],
+  "homepage": "https://github.com/editin-labs/editin-record#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/editin-labs/editin-record.git"
+  },
+  "bugs": {
+    "url": "https://github.com/editin-labs/editin-record/issues"
+  },
+  "author": "Editin (https://editin.app)",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.12.1",
-  "engines": { "node": ">=20" },
-  "bin": { "editin-record": "dist/cli.js" },
-  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "editin-record": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "llms.txt"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",

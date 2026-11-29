@@ -115,7 +115,7 @@ const DESCRIBE_JS = String.raw`((ref) => {
   };
   // An element with only an icon: find it by the icon class. This is more stable than a path.
   let css = '';
-  const icon = text ? null : el.querySelector('svg[class*="lucide-"]');
+  const icon = el.querySelector('svg[class*="lucide-"]');
   const m = icon && (icon.getAttribute('class') || '').match(/lucide-[\w-]+/);
   if (m) {
     const sel = el.tagName.toLowerCase() + ':has(svg.' + m[0] + ')';
