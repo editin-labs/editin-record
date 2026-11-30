@@ -5,6 +5,10 @@
 <h1 align="center">editin-record: the open source AI screen recorder</h1>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/editin-labs/editin-record"><img src="https://glama.ai/mcp/servers/editin-labs/editin-record/badges/score.svg" alt="editin-record MCP server"></a>
+</p>
+
+<p align="center">
   <strong>Tell Claude what to show. Get a clean 60 fps screen recording with auto zoom.</strong><br>
   editin-record is a free AI screen recorder and MCP server. Claude uses your web app from plain words. Then editin-record records the demo again cleanly, with a smooth cursor, zooms on each click, and a vertical 9:16 version for TikTok, Reels and Shorts.
 </p>
