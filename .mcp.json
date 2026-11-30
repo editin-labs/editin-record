@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "editin-record": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "editin-record",
+        "mcp"
+      ]
+    }
+  }
+}

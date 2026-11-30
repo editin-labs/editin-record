@@ -1,6 +1,7 @@
 {
   "name": "editin-record",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.editin-labs/editin-record",
   "description": "Open source AI screen recorder and MCP server: tell Claude what to show, get a clean 60 fps screen recording of your web app with auto zoom and a vertical 9:16 version. A free Screen Studio alternative for product demos, tutorials and ads.",
   "keywords": [
     "screen-recorder",

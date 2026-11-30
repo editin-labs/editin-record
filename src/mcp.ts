@@ -55,7 +55,7 @@ const extra = (a: { caption?: string; pause_after?: number; zoom?: boolean; setu
 });
 
 export async function startMcp(): Promise<void> {
-  const server = new McpServer({ name: "editin-record", version: "0.1.0" }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "editin-record", version: "0.1.1" }, { instructions: INSTRUCTIONS });
 
   server.registerTool("start_session", {
     description: "Open a browser at a URL to plan a recording. Starts a new script.json.",
