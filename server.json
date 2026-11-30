@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.editin-labs/editin-record",
+  "title": "editin-record",
+  "description": "Open-source AI screen recorder MCP: agents record 60 fps web demos with auto-zoom and 9:16.",
+  "repository": {
+    "url": "https://github.com/editin-labs/editin-record",
+    "source": "github"
+  },
+  "websiteUrl": "https://editin.app/tools/ai-screen-recorder",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "editin-record",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}
